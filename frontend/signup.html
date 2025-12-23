@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign-Up</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial;
+            
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            font-weight: 600;
+            font-size: 30px;
+            color: #000000;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        form {
+            background-color: azure;
+            width: 60%;
+            margin: auto;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        input, select, textarea {
+            background-color: #b9e0ff;
+            border: 2px solid black;
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            font-size: 20px;
+            color: white;
+            background-color: #0b0070;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: white;
+            border: 2px solid #000000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+    <script src="api.js"></script>
+    <script>
+        window.onload = function() {
+            document.getElementById("registration").addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent default submission
+
+                let name = document.getElementById("name").value.trim();
+                let mobile = document.getElementById("phone").value.trim();
+                let pin = document.getElementById("pin").value.trim();
+                let password = document.getElementById("password").value;
+                let confirmPassword = document.getElementById("confirm-password").value;
+                let address = document.getElementById("address").value.trim();
+                let email = document.getElementById("email").value.trim();
+
+                let passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+                let mobileRegex = /^[0-9]{10}$/; 
+                let pinRegex = /^[0-9]{6}$/; 
+                let nameRegex = /^[A-Za-z\s]+$/;
+
+                if (!name || !mobile || !pin || !password || !confirmPassword || !address || !email) {
+                    alert("All fields must be filled!");
+                    return;
+                }
+                if (!nameRegex.test(name)) {
+                    alert("Name must contain only letters and spaces.");
+                    return;
+                }
+                if (!passwordRegex.test(password)) {
+                    alert("Password must be at least 8 characters long and include at least one uppercase letter, one number, and one special character.");
+                    return;
+                }
+                if (!mobileRegex.test(mobile)) {
+                    alert("Mobile number must be exactly 10 digits.");
+                    return;
+                }
+                if (!pinRegex.test(pin)) {
+                    alert("Pin code must be exactly 6 digits.");
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    alert("Passwords do not match!");
+                    return;
+                }
+
+                alert("Submitted successfully!");
+                window.location.href = "main.html";
+            });
+        };
+    </script>
+</head>
+
+<body>
+    <div>
+        <p style="color: black;font-size: 50px;">Sign-Up</p>
+        <form id="registration">
+            <table>
+                <tr>
+                    <td><label for="name">Name :</label></td>
+                    <td><input type="text" id="name" placeholder="Required"></td>
+                </tr>
+                <tr>
+                    <td><label for="email">Email :</label></td>
+                    <td><input type="email" id="email" placeholder="Required"></td>
+                </tr>
+                <tr>
+                    <td><label for="phone">Phone Number :</label></td>
+                    <td><input type="tel" id="phone" placeholder="Required"></td>
+                </tr>
+                <tr>
+                    <td><label for="password">Password :</label></td>
+                    <td><input type="password" id="password" placeholder="Password"></td>
+                </tr>
+                <tr>
+                    <td><label for="confirm-password">Confirm Password :</label></td>
+                    <td><input type="password" id="confirm-password" placeholder="Confirm Password"></td>
+                </tr>
+                <tr>
+                    <td><label for="gender">Gender :</label></td>
+                    <td>
+                        <select id="gender" name="gender">
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label for="address">Address:</label></td>
+                    <td><textarea name="address" id="address" rows="4" placeholder="Enter your address"></textarea></td>
+                </tr>
+                <tr>
+                    <td><label for="pin">Pin Code:</label></td>
+                    <td><input type="text" id="pin"></td>
+                </tr>
+            </table>
+            <input type="reset" value="Reset">
+            <input type="submit" id="signup" value="Sign-Up ">
+        </form>
+    </div>
+</body>
+</html>

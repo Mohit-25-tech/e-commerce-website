@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign-Up</title>
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial;
+            
+            margin: 0;
+            padding: 0;
+        }
+
+        p {
+            font-weight: 600;
+            font-size: 30px;
+            color: #000000;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        form {
+            background-color: azure;
+            width: 60%;
+            margin: auto;
+            margin-top: 30px;
+            padding: 20px;
+        }
+
+        input {
+            background-color: #b9e0ff;
+            border: 2px solid black;
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            font-size: 20px;
+            color: white;
+            background-color: #0b0070;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: white;
+            border: 2px solid #000000;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+    <script src="api.js"></script>
+    <script>
+        window.onload = function() {
+            document.getElementById("registration").addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent default submission
+
+                
+                let password = document.getElementById("password").value;
+                
+                let email = document.getElementById("email").value.trim();
+
+                
+
+                if ( !password ||   !email) {
+                    alert("All fields must be filled!");
+                    return;
+                }
+                
+                
+               
+
+                alert("Submitted successfully!");
+                window.location.href = "main.html";
+            });
+        };
+    </script>
+</head>
+
+<body>
+    <div>
+        <p style="color: black;font-size: 50px;">Login</p>
+        <form id="registration">
+            <table>
+                
+                <tr>
+                    <td><label for="email">Email :</label></td>
+                    <td><input type="email" id="email" placeholder="Required"></td>
+                </tr>
+                
+                <tr>
+                    <td><label for="password">Password :</label></td>
+                    <td><input type="password" id="password" placeholder="Password"></td>
+                </tr>
+               
+                
+                
+            </table>
+            
+            <input type="submit" id="signup" value="Login">
+        </form>
+    </div>
+</body>
+</html>

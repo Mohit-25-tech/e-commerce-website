@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>adidas Samba OG Shoes - B75806</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 10px;
+        }        
+        .image-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .image-row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .product-image {
+            text-align: center;
+        }
+        .product-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+        }   
+        .product-image p {
+            font-size: 14px;
+            color: gray;
+            margin-top: 5px;
+        }
+        .product-details {
+            text-align: center;
+        }
+        .product-details h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: black;
+        }
+        .excluded-info {
+            font-size: 14px;
+            color: gray;
+        }
+        .buy-now-btn {
+            background-color: #000;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .buy-now-btn:hover {
+            background-color: #444;
+        }
+        .payment-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            border-radius: 10px;
+        }
+        .payment-popup img {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .payment-popup .price {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .payment-options button {
+            background-color: #000;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        .payment-options button:hover {
+            background-color: #444;
+        }
+        .close-btn {
+            background-color: red;
+            padding: 5px 10px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .card-payment {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .card-payment input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .card-payment button {
+            width: 100%;
+            background-color: green;
+            color: white;
+            padding: 10px;
+            border: none;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="image-container">
+        <div class="image-row">
+            <div class="product-image">
+                <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/e7d955c4f1fa4f179a4e8308ea7ca8fc_9366/SL_72_RS_Shoes_Blue_IG2132_01_standard.jpg" alt="adidas Samba OG Shoes - Side View">
+                <p>Side view showcasing the iconic design.</p>
+            </div>
+            <div class="product-image">
+                <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/bad9647ac68648c193681dac9a9f3475_9366/SL_72_RS_Shoes_Blue_IG2132_02_standard_hover.jpg" alt="adidas Samba OG Shoes - Top View">
+                <p>Top view highlighting the sleek profile.</p>
+            </div>
+        </div>
+        <div class="image-row">
+            <div class="product-image">
+                <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/5bd43a14c5b94883998709755148f692_9366/SL_72_RS_Shoes_Blue_IG2132_03_standard.jpg" alt="adidas Samba OG Shoes - Back View">
+                <p>Back view showing the classic heel tab.</p>
+            </div>
+            <div class="product-image">
+                <img src="https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/6f13fce4199c495b962f68a3e3239b77_9366/SL_72_RS_Shoes_Blue_IG2132_05_standard.jpg" alt="adidas Samba OG Shoes - Sole View">
+                <p>Sole view illustrating the gum rubber outsole.</p>
+            </div>
+        </div>
+    </div>
+        <div class="product-details">
+            <h1>SAMBA OG SHOES</h1>
+            <p class="price">₹10,999.00 per pair</p>
+            <p class="excluded-info">Inclusive of all taxes</p>
+            <p class="excluded-info">This product is excluded from all promotional discounts and offers.</p>
+            <p>Here is some basic information about the shoe:</p>
+            <ul>
+                <li>Color: Cloud White / Core Black / Clear Granite</li>
+                <li>Style: Samba OG</li>
+                <li>Brand: adidas</li>
+            </ul>
+            <button class="buy-now-btn" onclick="showPaymentPopup()">Buy Now</button>
+        </div>
+    </div>
+    <div id="paymentPopup" class="payment-popup">
+        <img src="https://assets.adidas.com/images/w_766,h_766,f_auto,q_auto,fl_lossy,c_fill,g_auto/87237dd64c164628898333bdca666dc6_9366/base-a-m.jpg" alt="adidas Samba OG Shoes">
+        <p class="price">₹10,999.00</p>
+        
+        <div class="payment-options">
+            <button onclick="alert('Cash on Delivery Selected')">Cash on Delivery</button>
+            <button onclick="showCardPayment()">Pay with Card</button>
+        </div>
+        <div id="cardPaymentForm" class="card-payment">
+            <p>Enter Card Details:</p>
+            <input type="text" id="cardNumber" placeholder="Card Number" maxlength="16">
+            <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5">
+            <input type="text" id="cvv" placeholder="CVV" maxlength="3">
+            <button onclick="processPayment()">Pay Now</button>
+        </div>
+        <button class="close-btn" onclick="closePaymentPopup()">Close</button>
+    </div>
+    <script>
+        function showPaymentPopup() {
+            document.getElementById("paymentPopup").style.display = "block";
+        }
+
+        function closePaymentPopup() {
+            document.getElementById("paymentPopup").style.display = "none";
+            document.getElementById("cardPaymentForm").style.display = "none";
+        }
+
+        function showCardPayment() {
+            document.getElementById("cardPaymentForm").style.display = "block";
+        }
+
+        function processPayment() {
+            let cardNumber = document.getElementById("cardNumber").value;
+            let expiryDate = document.getElementById("expiryDate").value;
+            let cvv = document.getElementById("cvv").value;
+
+            if (cardNumber.length !== 16 || expiryDate.length !== 5 || cvv.length !== 3) {
+                alert("Please enter valid card details!");
+                return;
+            }
+
+            alert("Payment Successful! Thank you for your purchase.");
+            closePaymentPopup();
+        }
+    </script>
+</body>
+</html>
